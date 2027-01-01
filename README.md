@@ -17,10 +17,29 @@ A lightweight, zero-dependency **C11** system monitor, hardware telemetry dashbo
 - **Responsive Mobile + Desktop Layouts**: Automatically adapts across narrow portrait terminals (`<78` cols), split-screen (`78–117`), and wide dashboards (`≥118`), with SGR 1006 mouse/touch support and 5 built-in themes (`cyber`, `catppuccin`, `dracula`, `nord`, `mono`).
 - **Scriptable CLI Modes**: `kimtop --once` for instant snapshots and `kimtop --json` for automation pipelines.
 
-## Build & Install (KimSystem or Arch Linux x86_64)
+## Build & Install
+
+### Arch Linux (`x86_64` / `i686` / `aarch64`) — Recommended via `makepkg`
 
 ```bash
-# Prerequisites on fresh Arch Linux: sudo pacman -S base-devel
+git clone https://github.com/eliakimrosil/kimtop.git
+cd kimtop/arch
+makepkg -si
+```
+
+Or directly from the standalone `PKGBUILD`:
+
+```bash
+mkdir kimtop-pkg && cd kimtop-pkg
+curl -LO https://raw.githubusercontent.com/eliakimrosil/kimtop/main/arch/PKGBUILD
+makepkg -si
+```
+
+Uninstall cleanly anytime via pacman: `sudo pacman -R kimtop`.
+
+### KimSystem (Android PRoot) or Generic Linux
+
+```bash
 git clone https://github.com/eliakimrosil/kimtop.git && cd kimtop
 ./install.sh
 ```

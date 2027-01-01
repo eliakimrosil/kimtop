@@ -16,4 +16,4 @@
 #   w / c / ?   Toggle Android WakeLock / cycle color theme / full help
 # ==============================================================================
 
-exec /usr/local/libexec/kimtop "$@"
+exec "@LIBEXEC@/kimtop" "$@"

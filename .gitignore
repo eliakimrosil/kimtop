@@ -4,6 +4,12 @@ src/*.o
 *.o
 *.d
 
+# Arch makepkg outputs
+arch/src/
+arch/pkg/
+arch/kimtop/
+arch/*.pkg.tar.*
+
 # Editor / OS clutter
 *~
 *.swp

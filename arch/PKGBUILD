@@ -1,0 +1,24 @@
+# Maintainer: Eliakim Rosil <eliakimrosilarts@gmail.com>
+pkgname=kimtop
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Zero-dependency C11 TUI system monitor, GPU/thermal telemetry dashboard, and task manager for KimSystem & Arch Linux"
+arch=('x86_64' 'i686' 'aarch64')
+url="https://github.com/eliakimrosil/kimtop"
+license=('MIT')
+depends=('glibc')
+makedepends=('gcc' 'make' 'git')
+source=("git+https://github.com/eliakimrosil/kimtop.git")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+    make CFLAGS="$CFLAGS -std=c11 -O2 -Wall -Wextra" LDFLAGS="$LDFLAGS -pthread -lm"
+}
+
+package() {
+    cd "$srcdir/$pkgname"
+    make DESTDIR="$pkgdir" PREFIX=/usr LIBEXEC=/usr/lib/kimtop install
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

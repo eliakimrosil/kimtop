@@ -9,6 +9,7 @@ OBJS     = $(SRCS:.c=.o)
 PREFIX   ?= /usr/local
 LIBEXEC  ?= $(PREFIX)/libexec
 BINDIR   ?= $(PREFIX)/bin
+DESTDIR  ?=
 
 .PHONY: all clean install uninstall
 
@@ -21,14 +22,15 @@ src/%.o: src/%.c src/kimtop.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 install: $(TARGET)
-	install -d $(LIBEXEC) $(BINDIR)
-	install -m 755 $(TARGET) $(LIBEXEC)/kimtop
-	install -m 755 scripts/kimtop-wrapper.sh $(BINDIR)/kimtop
-	@if [ -x /usr/bin/kimsystem ]; then ln -sf $(BINDIR)/kimtop /usr/bin/kimtop; fi
+	install -d $(DESTDIR)$(LIBEXEC) $(DESTDIR)$(BINDIR)
+	install -m 755 $(TARGET) $(DESTDIR)$(LIBEXEC)/kimtop
+	sed "s|@LIBEXEC@|$(LIBEXEC)|g" scripts/kimtop-wrapper.sh > $(DESTDIR)$(BINDIR)/kimtop
+	chmod 755 $(DESTDIR)$(BINDIR)/kimtop
+	@if [ -z "$(DESTDIR)" ] && [ -x /usr/bin/kimsystem ]; then ln -sf $(BINDIR)/kimtop /usr/bin/kimtop; fi
 
 uninstall:
-	rm -f $(LIBEXEC)/kimtop $(BINDIR)/kimtop
-	@if [ -L /usr/bin/kimtop ]; then rm -f /usr/bin/kimtop; fi
+	rm -f $(DESTDIR)$(LIBEXEC)/kimtop $(DESTDIR)$(BINDIR)/kimtop
+	@if [ -z "$(DESTDIR)" ] && [ -L /usr/bin/kimtop ]; then rm -f /usr/bin/kimtop; fi
 
 clean:
 	rm -f $(OBJS) $(TARGET)
