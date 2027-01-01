@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+override_dh_auto_install:
+	$(MAKE) DESTDIR=$(CURDIR)/debian/kimtop PREFIX=/usr LIBEXEC=/usr/lib/kimtop install
+	install -Dm644 README.md $(CURDIR)/debian/kimtop/usr/share/doc/kimtop/README.md

@@ -1,0 +1,16 @@
+Source: kimtop
+Section: utils
+Priority: optional
+Maintainer: Eliakim Rosil <eliakimrosilarts@gmail.com>
+Build-Depends: debhelper-compat (= 13), gcc, make
+Standards-Version: 4.6.2
+Homepage: https://github.com/eliakimrosil/kimtop
+Rules-Requires-Root: no
+
+Package: kimtop
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Native C11 TUI system monitor & task manager for KimSystem and Linux
+ Lightweight, zero-dependency C11 system monitor, GPU/thermal telemetry
+ dashboard, and interactive task manager with 24-bit TrueColor rendering,
+ responsive terminal layouts, SGR mouse support, and --once/--json modes.

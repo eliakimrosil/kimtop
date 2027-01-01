@@ -10,6 +10,19 @@ arch/pkg/
 arch/kimtop/
 arch/*.pkg.tar.*
 
+# Debian/Ubuntu .deb build outputs
+deb/stage/
+deb/*.deb
+*.deb
+*.buildinfo
+*.changes
+debian/kimtop/
+debian/.debhelper/
+debian/files
+debian/*.substvars
+debian/*.log
+debian/debhelper-build-stamp
+
 # Editor / OS clutter
 *~
 *.swp

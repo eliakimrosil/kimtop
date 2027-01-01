@@ -37,6 +37,21 @@ makepkg -si
 
 Uninstall cleanly anytime via pacman: `sudo pacman -R kimtop`.
 
+### Debian / Ubuntu (`amd64` / `i386` / `arm64`) — Native `.deb` Package
+
+One-command build & install (needs only `build-essential` + `git`, no extra packaging tools):
+
+```bash
+sudo apt update && sudo apt install -y build-essential git
+git clone https://github.com/eliakimrosil/kimtop.git
+cd kimtop
+./deb/build-deb.sh --install
+```
+
+*(Standard Debian packaging files are also included in `debian/` if you prefer `dpkg-buildpackage -us -uc -b`.)*
+
+Uninstall cleanly anytime via apt: `sudo apt remove kimtop`.
+
 ### KimSystem (Android PRoot) or Generic Linux
 
 ```bash

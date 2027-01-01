@@ -1,0 +1,7 @@
+kimtop (1.1.0-1) unstable; urgency=medium
+
+  * Dual-platform C11 release supporting KimSystem (Android PRoot) and standard
+    Linux (x86_64/i386/aarch64) with live /proc/stat, hwmon, multi-vendor DRM
+    GPU, network/disk I/O, laptop battery, and native .deb packaging.
+
+ -- Eliakim Rosil <eliakimrosilarts@gmail.com>  Fri, 01 Jan 2027 19:48:00 +0800
