@@ -1,0 +1,10 @@
+# Compiled build artifacts
+/kimtop
+src/*.o
+*.o
+*.d
+
+# Editor / OS clutter
+*~
+*.swp
+.DS_Store
